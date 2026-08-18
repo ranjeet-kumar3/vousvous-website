@@ -1,0 +1,413 @@
+@import url('https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700;900&family=Playwrite+CU+Guides&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Nunito+Sans:ital,opsz,wdth,wght@0,6..12,114,200..1000;1,6..12,114,200..1000&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Inter:wght@300;400;500;600&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400..900&family=Outfit:wght@100..900&family=Prata&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+
+/* @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Inter:wght@300;400;500;600&display=swap'); */
+
+
+
+@layer base {
+  :root {
+    --background: 30 30% 98%;
+    --foreground: 0 0% 15%;
+
+    --card: 30 25% 96%;
+    --card-foreground: 0 0% 15%;
+
+    --popover: 30 30% 98%;
+    --popover-foreground: 0 0% 15%;
+
+    --primary: 199 89% 48%;
+    /* Darker shade of #68C3E7 for text readability */
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 30 20% 92%;
+    --secondary-foreground: 0 0% 20%;
+
+    --muted: 30 15% 90%;
+    --muted-foreground: 0 0% 45%;
+
+    --accent: 38 60% 65%;
+    --accent-foreground: 0 0% 15%;
+
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 210 40% 98%;
+
+    --border: 30 20% 88%;
+    --input: 30 20% 88%;
+    --ring: 197 73% 66%;
+
+    --radius: 0.5rem;
+
+    /* Custom VousVous tokens */
+    --rose: 197 73% 66%;
+    --rose-light: 197 40% 92%;
+    --champagne: 38 60% 65%;
+    --cream: 30 30% 98%;
+    --charcoal: 0 0% 15%;
+    --soft-gray: 30 10% 60%;
+    --font-display: 'Playfair Display', serif;
+    /* --font-display: 'Cinzel', serif; */
+    --font-family: 'Cinzel', serif;
+    /* --font-body: 'Inter', sans-serif; */
+    --font-body: 'Nunito Sans', sans-serif;
+    
+
+
+    /* Shadows */
+    --shadow-soft: 0 4px 20px -4px hsl(var(--charcoal) / 0.08);
+    --shadow-elegant: 0 8px 30px -8px hsl(var(--primary) / 0.15);
+    --shadow-card: 0 2px 12px -2px hsl(var(--charcoal) / 0.06);
+  }
+
+  .dark {
+    --background: 0 0% 10%;
+    --foreground: 30 30% 98%;
+
+    --card: 0 0% 12%;
+    --card-foreground: 30 30% 98%;
+
+    --popover: 0 0% 10%;
+    --popover-foreground: 30 30% 98%;
+
+    --primary: 197 73% 66%;
+    --primary-foreground: 0 0% 10%;
+
+    --secondary: 0 0% 18%;
+    --secondary-foreground: 30 30% 98%;
+
+    --muted: 0 0% 20%;
+    --muted-foreground: 30 20% 70%;
+
+    --accent: 38 50% 55%;
+    --accent-foreground: 0 0% 10%;
+
+    --border: 0 0% 20%;
+    --input: 0 0% 20%;
+    --ring: 197 73% 66%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-background text-foreground font-body antialiased;
+
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    @apply font-display;
+
+
+  }
+}
+
+@layer components {
+  .btn-primary {
+    @apply inline-flex items-center justify-center px-8 py-4 font-medium tracking-wide rounded-full transition-all duration-300 hover:shadow-elegant hover:scale-[1.02] active:scale-[0.98];
+    background: linear-gradient(90deg, #68C3E7 0%, #FFB86B 100%);
+    color: black;
+  }
+
+  .gradient-btn {
+    @apply inline-flex items-center justify-center px-6 py-3 text-sm font-medium tracking-wide rounded-full transition-all duration-300 hover:shadow-elegant hover:scale-[1.02] active:scale-[0.98];
+    background: linear-gradient(90deg, #68C3E7 0%, #FFB86B 100%);
+    /* background: #ffb162; */
+    color: black;
+  }
+
+  .btn-secondary {
+    @apply inline-flex items-center justify-center px-8 py-4 border-2 border-primary text-primary font-medium tracking-wide rounded-full transition-all duration-300 hover:bg-primary hover:text-primary-foreground;
+  }
+
+  .btn-ghost {
+    @apply inline-flex items-center justify-center px-6 py-3 text-foreground font-medium tracking-wide transition-all duration-300 hover:text-primary;
+  }
+
+  .card-elegant {
+    @apply bg-card bg-white p-8 transition-all duration-300 hover:shadow-elegant hover:-translate-y-1;
+  }
+
+  /* rounded-2xl p-8 shadow-card */
+  .text-gradient {
+    @apply bg-gradient-to-r from-primary via-accent to-primary bg-clip-text text-transparent;
+  }
+
+  .section-padding {
+    @apply px-6 py-20 md:px-12 lg:px-24 lg:py-32;
+  }
+
+  .container-narrow {
+    @apply max-w-4xl mx-auto;
+  }
+
+  .container-wide {
+    @apply max-w-7xl mx-auto;
+  }
+
+  .link-underline {
+    @apply relative inline-block after:content-[''] after:absolute after:w-full after:scale-x-0 after:h-[1px] after:bottom-0 after:left-0 after:bg-primary after:origin-bottom-right after:transition-transform after:duration-300 hover:after:scale-x-100 hover:after:origin-bottom-left;
+  }
+}
+
+@layer utilities {
+  .animate-fade-up {
+    animation: fadeUp 0.8s ease-out forwards;
+  }
+
+  .animate-fade-in {
+    animation: fadeIn 0.6s ease-out forwards;
+  }
+
+  .animate-scale-in {
+    animation: scaleIn 0.5s ease-out forwards;
+  }
+
+  .delay-100 {
+    animation-delay: 100ms;
+  }
+
+  .delay-200 {
+    animation-delay: 200ms;
+  }
+
+  .delay-300 {
+    animation-delay: 300ms;
+  }
+
+  .delay-400 {
+    animation-delay: 400ms;
+  }
+
+  .delay-500 {
+    animation-delay: 500ms;
+  }
+}
+
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes scaleIn {
+  from {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes iphoneScroll {
+
+  0%,
+  15% {
+    transform: translateX(0);
+  }
+
+  45%,
+  65% {
+    transform: translateX(-33.33%);
+  }
+
+  85%,
+  100% {
+    transform: translateX(0);
+  }
+}
+
+.animate-iphone-scroll {
+  animation: iphoneScroll 12s cubic-bezier(0.45, 0.05, 0.55, 0.95) infinite;
+}
+
+
+/* .animate-scroll-up {
+  animation: scrollUp 20s linear infinite;
+}
+
+.animate-scroll-down {
+  animation: scrollDown 30s linear infinite;
+}
+
+.animation-slow {
+  animation-duration: 30s;
+} */
+
+
+
+
+.fashion-hero {
+  width: 100%;
+  height: 100vh;
+  background: #fff;
+  overflow: hidden;
+}
+
+/* IMPORTANT PART */
+.image-wrapper {
+  display: flex;
+  width: 100%;
+  height: 100%;
+  gap: 14px;
+  /* THIS CREATES CUT LOOK */
+  padding: 14px;
+  background: #fff;
+  /* background-color: red; */
+}
+
+.image-card {
+  flex: 1;
+  perspective: 1200px;
+  overflow: hidden;
+}
+
+.image-inner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+  transition: transform 0.8s ease;
+}
+
+.image-card.is-flipped .image-inner {
+  transform: rotateY(180deg);
+}
+
+.front,
+.back {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  /* object-position: center; */
+  backface-visibility: hidden;
+}
+
+.back {
+  transform: rotateY(180deg);
+}
+
+/* GRID */
+.grid-overlay {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.v-line {
+  position: absolute;
+  top: 0;
+  width: 2px;
+  height: 100%;
+  background: #fff;
+}
+
+.v-line.left {
+  left: 33.33%;
+}
+
+.v-line.right {
+  left: 66.66%;
+}
+
+.h-line {
+  position: absolute;
+  top: 50%;
+  left: 0;
+  width: 100%;
+  height: 2px;
+  background: #fff;
+}
+
+/* Custom Font Overrides */
+#how-it-works,
+#how-it-works h2,
+#how-it-works h3 {
+  /* font-family: "Cinzel", serif !important; */
+  /* font-family: "Playwrite CU Guides", cursive; */
+  /* font-family: "Cinzel Decorative", serif; */
+  /* font-weight: 500; */
+  font-style: normal;
+
+
+}
+
+#how-it-works p {
+  font-family: 'Nunito Sans', sans-serif;
+
+}
+
+/* .dive-text h2 {
+  font-family: 'Cinzel' serif;
+  font-weight: ;
+  font-size: 82px;
+  background-color: red;
+
+} */
+
+/* ULTRA-WIDE SCREEN OPTIMIZATIONS (> 3xl / 1920px) */
+@media (min-width: 1921px) {
+  .section-padding {
+    padding-top: 12rem !important;
+    padding-bottom: 12rem !important;
+  }
+
+  .container-wide {
+    max-width: 1800px !important;
+  }
+
+  /* Scale typography for high-resolution displays */
+  .text-5xl {
+    font-size: 5rem !important;
+  }
+  
+  .text-4xl {
+    font-size: 4rem !important;
+  }
+  
+  .text-3xl {
+    font-size: 3rem !important;
+  }
+
+  /* Specific scaling for hero and feature elements */
+  
+}

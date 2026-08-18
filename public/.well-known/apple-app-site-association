@@ -1,0 +1,35 @@
+{
+  "applinks": {
+    "apps": [],
+    "details": [
+      {
+        "appID": "985URDNJHV.com.vrozart.vousvous.dev",
+        "paths": [
+          "/share",
+          "/share/*"
+        ]
+      },
+      {
+        "appID": "985URDNJHV.com.vrozart.vousvous.staging",
+        "paths": [
+          "/share",
+          "/share/*"
+        ]
+      },
+      {
+        "appID": "985URDNJHV.com.vrozart.vousvous.demo",
+        "paths": [
+          "/share",
+          "/share/*"
+        ]
+      },
+      {
+        "appID": "985URDNJHV.com.vrozart.vousvous",
+        "paths": [
+          "/share",
+          "/share/*"
+        ]
+      }
+    ]
+  }
+}
